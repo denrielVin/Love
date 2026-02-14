@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's, Girlies!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdf2f8; /* Soft Blush Pink */
+            --accent-purple: #9d4edd;
+            --soft-pink: #ff85a1;
+            --text-grey: #4a148c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* --- ENVELOPE --- */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            z-index: 5;
+        }
+
+        .envelope-wrapper:hover { transform: scale(1.05); }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--soft-pink);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0; z-index: 2;
+            border-top: 110px solid #ffa4b6;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute; z-index: 2;
+            width: 0; height: 0;
+            border-top: 100px solid transparent;
+            border-right: 150px solid var(--soft-pink);
+            border-bottom: 100px solid var(--soft-pink);
+            border-left: 150px solid #ff758f;
+            border-radius: 10px;
+        }
+
+        .seal {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -20%);
+            z-index: 3;
+            font-size: 45px;
+        }
+
+        /* --- LANDSCAPE CARD --- */
+        .card-container {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 90%;
+            max-width: 850px;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+            z-index: 10;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            border: 8px solid #fff;
+        }
+
+        .card-container.open {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .card-container { flex-direction: column; max-height: 90vh; overflow-y: auto; text-align: center; }
+        }
+
+        .card-left { flex: 1; position: relative; }
+
+        /* Polaroid Effect */
+        .photo-polaroid {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transform: rotate(-4deg);
+            width: 100%;
+            max-width: 280px;
+            margin: auto;
+            border: 1px solid #eee;
+        }
+
+        .photo-polaroid img { width: 100%; height: auto; display: block; border-radius: 2px; }
+
+        .card-right { flex: 1.5; text-align: left; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--soft-pink);
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .letter-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #5d4037;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--soft-pink);
+            text-align: right;
+        }
+
+        /* Sparkle/Confetti Effect */
+        .sparkle {
+            position: fixed;
+            top: -20px;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openCard()">
+        <div class="envelope">
+            <div class="seal">✨</div>
+        </div>
+        <p style="text-align:center; color: #ff85a1; font-weight: bold; margin-top: 20px; font-size: 1.2rem;">To my Girlies 💌</p>
+    </div>
+
+    <div class="card-container" id="mainCard">
+        <div class="card-left">
+            <div class="photo-polaroid">
+                <img src="b4362ce7-c2e5-42dc-bb4a-646342ad0e7d.jfif" alt="My Girlies">
+                <p style="font-family: 'Dancing Script'; text-align: center; margin: 15px 0 0 0; color: #999; font-size: 1.2rem;">Best Friends Forever 🌸</p>
+            </div>
+        </div>
+
+        <div class="card-right">
+            <h1>Happy Valentine’s, My girlies!</h1>
+            <div class="letter-text">
+                I will always be grateful to have you in my life. Thank you for all the shared laughter, the endless support, and the memories we've built together. <br><br>
+                You guys make everything brighter and better ❤️‍🩹
+. I couldn't ask for a better group of girlies to walk through life with!
+            </div>
+            <div class="signature">
+                Love you all so much, <br>
+                Abi💖
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Taylor Swift - So High School _Lyrics_.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const card = document.getElementById('mainCard');
+        const envelope = document.getElementById('envelopeWrapper');
+        const music = document.getElementById('bgMusic');
+
+        function openCard() {
+            envelope.style.display = 'none';
+            card.classList.add('open');
+            music.play();
+            startSparkles();
+        }
+
+        function startSparkles() {
+            const icons = ['✨', '💖', '🌸', '🥂', '⭐'];
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 4000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
